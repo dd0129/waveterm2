@@ -1,0 +1,434 @@
+// Copyright 2026, Command Line Inc.
+// SPDX-License-Identifier: Apache-2.0
+
+.networkaudit {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--block-bg-color);
+    color: var(--main-text-color);
+}
+
+.networkaudit-toolbar {
+    display: flex;
+    min-height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(18, 20, 18, 0.84);
+    padding: 5px 8px;
+}
+
+.networkaudit-status,
+.networkaudit-toolbutton,
+.networkaudit-select,
+.networkaudit-toggle,
+.networkaudit-search {
+    height: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--main-text-color);
+    font-size: 11px;
+}
+
+.networkaudit-status {
+    display: flex;
+    width: 86px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
+.networkaudit-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warning-color);
+}
+
+.networkaudit-status.is-recording .networkaudit-status-dot {
+    background: var(--accent-color);
+}
+
+.networkaudit-toolbutton,
+.networkaudit-detail-actions button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.networkaudit-toolbutton {
+    min-width: 64px;
+    padding: 0 8px;
+}
+
+.networkaudit-toolbutton:hover,
+.networkaudit-detail-actions button:hover:not(:disabled) {
+    background: var(--hover-bg-color);
+}
+
+.networkaudit-search {
+    display: flex;
+    min-width: 180px;
+    flex: 1 1 280px;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+}
+
+.networkaudit-search input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--main-text-color);
+    font-size: 12px;
+}
+
+.networkaudit-search input::placeholder {
+    color: var(--secondary-text-color);
+}
+
+.networkaudit-select {
+    width: 132px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    padding: 0 6px;
+}
+
+.networkaudit-type-select {
+    width: 112px;
+}
+
+.networkaudit-toggle {
+    display: flex;
+    width: 104px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.networkaudit-scope-notice {
+    display: flex;
+    min-height: 30px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(88, 193, 66, 0.07);
+    padding: 6px 10px;
+    color: var(--secondary-text-color);
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.networkaudit-scope-notice > span:first-of-type {
+    min-width: 0;
+    flex: 1;
+}
+
+.networkaudit-scope-chip {
+    flex-shrink: 0;
+    border: 1px solid rgba(88, 193, 66, 0.35);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--accent-color);
+    font: var(--fixed-font);
+}
+
+.networkaudit-tabs {
+    display: flex;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.networkaudit-tab {
+    height: 30px;
+    min-width: 190px;
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    color: var(--secondary-text-color);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.networkaudit-tab span {
+    margin-left: 6px;
+    color: var(--grey-text-color);
+    font: var(--fixed-font);
+}
+
+.networkaudit-tab.is-active {
+    box-shadow: inset 0 -2px 0 var(--accent-color);
+    color: var(--main-text-color);
+}
+
+.networkaudit-main {
+    display: grid;
+    min-height: 0;
+    flex: 1;
+    grid-template-columns: minmax(360px, 1fr) minmax(300px, 420px);
+}
+
+.networkaudit-table-pane,
+.networkaudit-detail {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.networkaudit-table-pane {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+}
+
+.networkaudit-table-head,
+.networkaudit-row {
+    display: grid;
+    grid-template-columns: 82px 86px 98px minmax(180px, 1fr) 70px 100px;
+}
+
+.networkaudit-table-head {
+    height: 25px;
+    flex-shrink: 0;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--panel-bg-color);
+    color: var(--secondary-text-color);
+    font-size: 11px;
+}
+
+.networkaudit-table-head span,
+.networkaudit-row span {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.networkaudit-table-body {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+}
+
+.networkaudit-row {
+    width: 100%;
+    height: 28px;
+    align-items: center;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: transparent;
+    color: var(--main-text-color);
+    cursor: pointer;
+    font-size: 12px;
+    text-align: left;
+}
+
+.networkaudit-row:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.networkaudit-row.is-selected {
+    background: var(--highlight-bg-color);
+}
+
+.networkaudit-mono {
+    color: var(--secondary-text-color);
+    font: var(--fixed-font);
+}
+
+.networkaudit-loading,
+.networkaudit-empty,
+.networkaudit-detail-empty {
+    display: flex;
+    height: 100%;
+    min-height: 180px;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-text-color);
+    font-size: 12px;
+}
+
+.networkaudit-empty {
+    flex-direction: column;
+    gap: 6px;
+}
+
+.networkaudit-empty i {
+    color: var(--grey-text-color);
+    font-size: 18px;
+}
+
+.networkaudit-empty span {
+    color: var(--grey-text-color);
+}
+
+.networkaudit-error {
+    display: flex;
+    min-height: 28px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(229, 77, 46, 0.32);
+    background: rgba(229, 77, 46, 0.12);
+    color: var(--error-color);
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.networkaudit-error code {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--main-text-color);
+    font: var(--fixed-font);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.networkaudit-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: auto;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.networkaudit-detail-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.networkaudit-detail-actions button {
+    height: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--main-text-color);
+    font-size: 11px;
+}
+
+.networkaudit-detail-actions button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+.networkaudit-detail-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.networkaudit-detail-title span {
+    color: var(--accent-color);
+    font: var(--fixed-font);
+    text-transform: uppercase;
+}
+
+.networkaudit-detail-title strong {
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.networkaudit-fields {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 5px 10px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.networkaudit-fields dt {
+    color: var(--secondary-text-color);
+    font: var(--fixed-font);
+}
+
+.networkaudit-fields dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.networkaudit-redactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.networkaudit-redactions span {
+    border: 1px solid rgba(224, 185, 86, 0.38);
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: var(--warning-color);
+    font: var(--fixed-font);
+}
+
+.networkaudit-preview {
+    min-height: 80px;
+    max-height: 220px;
+    overflow: auto;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--secondary-text-color);
+    font: var(--fixed-font);
+    margin: 0;
+    padding: 8px;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 760px) {
+    .networkaudit-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .networkaudit-search {
+        flex-basis: 100%;
+        order: 10;
+    }
+
+    .networkaudit-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(220px, 1fr) minmax(220px, 0.8fr);
+    }
+
+    .networkaudit-table-pane {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .networkaudit-table-head,
+    .networkaudit-row {
+        grid-template-columns: 76px 78px minmax(180px, 1fr) 64px;
+    }
+
+    .networkaudit-table-head span:nth-child(3),
+    .networkaudit-table-head span:nth-child(6),
+    .networkaudit-row span:nth-child(3),
+    .networkaudit-row span:nth-child(6) {
+        display: none;
+    }
+}
